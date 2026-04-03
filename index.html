@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌈 구구단 나라</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <header>
+    <h1>🌈 구구단 나라</h1>
+  </header>
+
+  <!-- 탭 -->
+  <nav class="tabs">
+    <button class="tab-btn active" id="tab-learn" onclick="switchTab('learn')">📖 학습</button>
+    <button class="tab-btn"        id="tab-quiz"  onclick="switchTab('quiz')">🎯 퀴즈</button>
+    <button class="tab-btn"        id="tab-speed" onclick="switchTab('speed')">⚡ 스피드</button>
+  </nav>
+
+  <!-- ===== 학습 모드 ===== -->
+  <section class="mode-section active" id="section-learn">
+    <div class="dan-selector" id="danSelector"></div>
+    <div class="card-grid" id="cardGrid">
+      <p class="hint">단을 골라봐요!</p>
+    </div>
+  </section>
+
+  <!-- ===== 퀴즈 모드 ===== -->
+  <section class="mode-section" id="section-quiz">
+    <div class="quiz-box">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="quizProgress"></div>
+      </div>
+      <p id="questionNum" class="q-num">문제 1 / 10</p>
+      <div class="question-text" id="questionText">퀴즈를 시작해요!</div>
+      <div class="input-row">
+        <input type="number" id="answerInput" class="answer-input" placeholder="?" min="0" max="99" />
+        <button class="btn-primary" onclick="checkAnswer()">확인 ✅</button>
+      </div>
+      <div class="feedback" id="feedbackMsg"></div>
+      <button class="btn-start" id="quizStartBtn" onclick="startQuiz()">🎯 퀴즈 시작!</button>
+    </div>
+  </section>
+
+  <!-- ===== 스피드 모드 ===== -->
+  <section class="mode-section" id="section-speed">
+    <div class="quiz-box">
+      <div class="timer-badge">🏆 최고: <span id="highscoreVal">0</span>개</div>
+      <div class="progress-bar-wrap">
+        <div class="timer-bar" id="timerBar"></div>
+      </div>
+      <div class="timer-text" id="timerText">30</div>
+      <p>맞힌 문제: <strong id="speedScore">0</strong>개</p>
+      <div class="question-text" id="speedQuestionText">준비되면 시작!</div>
+      <div class="input-row" id="speedInputWrap" style="display:none;">
+        <input type="number" id="speedAnswerInput" class="answer-input" placeholder="?" min="0" max="99" />
+        <button class="btn-primary" onclick="checkSpeedAnswer()">⚡</button>
+      </div>
+      <div class="feedback" id="speedFeedback"></div>
+      <button class="btn-start" id="speedStartBtn" onclick="startSpeed()">⚡ 스피드 시작!</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- 결과 모달 -->
+<div class="modal-overlay" id="resultModal">
+  <div class="modal-box">
+    <div class="modal-title" id="modalTitle">완료!</div>
+    <div class="modal-score" id="modalScore"></div>
+    <div class="modal-stars" id="modalStars"></div>
+    <div class="modal-comment" id="modalComment"></div>
+    <button class="btn-primary" onclick="retryFromModal()">🔄 다시 하기</button>
+    <button class="btn-secondary" onclick="closeModal()">🏠 메뉴로</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

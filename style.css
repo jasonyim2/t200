@@ -1,0 +1,266 @@
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Gaegu', sans-serif;
+  background: linear-gradient(135deg, #fff0f8, #f0f4ff, #fdf0ff);
+  min-height: 100vh;
+}
+
+#app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px 16px 60px;
+}
+
+header h1 {
+  text-align: center;
+  font-size: 2.4rem;
+  padding: 20px 0 16px;
+  background: linear-gradient(90deg, #ff6b9d, #ff9f43, #4d96ff, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 탭 */
+.tabs {
+  display: flex;
+  gap: 8px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 50px;
+  padding: 6px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+.tab-btn {
+  flex: 1;
+  border: none;
+  cursor: pointer;
+  padding: 10px 6px;
+  border-radius: 40px;
+  font-family: 'Gaegu', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  background: transparent;
+  color: #999;
+  transition: all 0.2s;
+}
+.tab-btn.active {
+  background: linear-gradient(135deg, #4d96ff, #a855f7);
+  color: white;
+}
+
+/* 섹션 */
+.mode-section { display: none; }
+.mode-section.active { display: block; }
+
+/* ===== 학습 모드 ===== */
+.dan-selector {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.dan-btn {
+  border: none;
+  cursor: pointer;
+  padding: 14px 6px;
+  border-radius: 14px;
+  font-family: 'Gaegu', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: white;
+  transition: transform 0.15s;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+.dan-btn:hover { transform: translateY(-3px); }
+.dan-btn.selected { outline: 4px solid white; transform: scale(1.06); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.hint {
+  grid-column: 1/-1;
+  text-align: center;
+  color: #bbb;
+  font-size: 1.1rem;
+  padding: 30px 0;
+}
+.gugu-card {
+  background: white;
+  border-radius: 14px;
+  padding: 16px 10px;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+.gugu-card .eq { color: #888; font-size: 0.95rem; }
+.gugu-card .ans { font-size: 1.8rem; margin-top: 4px; }
+
+/* ===== 퀴즈·스피드 공통 ===== */
+.quiz-box { text-align: center; }
+
+.progress-bar-wrap {
+  background: rgba(0,0,0,0.08);
+  border-radius: 50px;
+  height: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.progress-bar, .timer-bar {
+  height: 100%;
+  border-radius: 50px;
+  transition: width 0.3s ease;
+}
+.progress-bar { background: linear-gradient(90deg, #6bcb77, #4d96ff); width: 0%; }
+.timer-bar    { background: linear-gradient(90deg, #6bcb77, #ffd93d, #ff6b6b); width: 100%; }
+
+.q-num { color: #aaa; font-size: 0.95rem; margin-bottom: 8px; }
+
+.question-text {
+  font-size: clamp(1.8rem, 8vw, 3rem);
+  font-weight: 700;
+  color: #333;
+  background: white;
+  border-radius: 16px;
+  padding: 28px 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.input-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.answer-input {
+  font-family: 'Gaegu', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  width: 120px;
+  text-align: center;
+  padding: 10px;
+  border: 3px solid #ddd;
+  border-radius: 12px;
+  outline: none;
+}
+.answer-input:focus { border-color: #4d96ff; }
+
+.btn-primary {
+  font-family: 'Gaegu', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #4d96ff, #a855f7);
+  color: white;
+  transition: transform 0.15s;
+}
+.btn-primary:hover { transform: scale(1.04); }
+
+.btn-secondary {
+  font-family: 'Gaegu', sans-serif;
+  font-size: 1rem;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: #eee;
+  color: #555;
+  margin-left: 8px;
+  transition: transform 0.15s;
+}
+.btn-secondary:hover { transform: scale(1.03); }
+
+.btn-start {
+  font-family: 'Gaegu', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  padding: 14px 40px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff6b9d, #ff9f43);
+  color: white;
+  margin-top: 16px;
+  box-shadow: 0 4px 14px rgba(255,107,157,0.35);
+  transition: transform 0.15s;
+}
+.btn-start:hover { transform: scale(1.05); }
+
+.feedback {
+  font-size: 1.2rem;
+  min-height: 32px;
+  font-weight: 700;
+}
+.feedback.ok  { color: #6bcb77; }
+.feedback.err { color: #ff6b6b; }
+
+/* 스피드 */
+.timer-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #ffd93d, #ff9f43);
+  color: white;
+  border-radius: 50px;
+  padding: 6px 18px;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.timer-text {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #ff6b9d;
+  margin-bottom: 10px;
+}
+.timer-text.urgent { color: #ff6b6b; }
+
+/* 모달 */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.modal-overlay.show { opacity: 1; pointer-events: all; }
+.modal-box {
+  background: white;
+  border-radius: 24px;
+  padding: 36px 28px;
+  text-align: center;
+  max-width: 340px;
+  width: 90%;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+}
+.modal-title   { font-size: 1.8rem; font-weight: 700; color: #4d96ff; margin-bottom: 8px; }
+.modal-score   { font-size: 2.8rem; font-weight: 700; color: #333; margin: 8px 0; }
+.modal-stars   { font-size: 2rem; margin: 6px 0; }
+.modal-comment { color: #888; margin-bottom: 18px; font-size: 1.1rem; }
+
+/* 흔들기 */
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25%      { transform: translateX(-10px); }
+  75%      { transform: translateX(10px); }
+}
+.shake { animation: shake 0.4s ease; }
+
+@media (max-width: 420px) {
+  .dan-selector { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .card-grid    { grid-template-columns: repeat(2, 1fr); }
+}
